@@ -1484,63 +1484,6 @@ window.CONFIG_LEARNING_DATA = {
       "segments": 544
     },
     {
-      "id": "023",
-      "category": "keynote",
-      "title": "DON NOT USE: What It Feels Like to Build in 2026",
-      "speakers": "Tammy (Figma, moderator), Tommy Geoghegan (UX Tools & Internet Enjoyers), Matt D. Smith / MDS (Nudge), Cat Small (Dropbox), Rasmus Andersson (Playbit, formerly Figma/Spotify/Facebook)",
-      "youtubeId": "RnxHD6qc9gQ",
-      "durationMin": 29,
-      "tldr": "Alternate recording / duplicate listing. A panel of design practitioners — Matt D. Smith (Nudge), Cat Small (Dropbox), and Rasmus Andersson (Playbit) — moderated by Figma's Tammy, discuss how generative AI is reshaping the practice of design without replacing its fundamentals. They wrestle with where AI helps most (synthesis, production, exploring interaction variants), where craft and manual practice still matter, and how conviction, storytelling, and communication become more important as production gets faster and cheaper.",
-      "summary": [
-        "The panel opens with Figma product designer Tammy citing Figma's own research: 72% of the room has tried generative AI this year, splitting roughly into thirds — those who haven't touched it, those who've dabbled, and those fundamentally changing how they work. She frames the conversation around whether AI is changing the practice of design or just the production layer around it, posing that question first to Rasmus Andersson, who worked at Figma and Spotify before AI and now builds creative tools at Playbit. Rasmus admits it's unclear whether the shift is net positive or negative, and hopes the panel surfaces good questions rather than firm answers.",
-        "Matt D. Smith (MDS), founder of Nudge, argues that fundamentals matter more, not less, because AI amplifies and multiplies both good and bad decisions — so a solid foundation is required for the multiplication to produce good results. Cat Small, staff product designer at Dropbox (a company she describes as almost 20 years old with thousands of people across the product), grounds the conversation in enterprise scale: AI has been most valuable for synthesis and mining 20 years of historical research data, and for work closer to production, while she still wants to be hands-on early in the 'visioning stage' before handing off control. She describes protecting the early thinking phase specifically — comparing bringing in AI too early to coming back from vacation to find a coworker made design decisions without her, leaving her unable to explain the reasoning.",
-        "The conversation turns to what's not changing: intention behind design, and the increased importance of storytelling and communication. Cat argues storytelling matters more now precisely because production is so fast — teams risk shipping in completely opposite directions unless there's a shared narrative for why a decision was made. Matt reflects on his own path through Photoshop, Flash, Illustrator, and Sketch, concluding that while manual reps taught him design, that's not necessarily 'the fundamental truth,' and that curating AI-generated material can be a legitimate new learning material — though the underlying skill of knowing whether a rectangle needs to exist at all remains non-negotiable, whether you draw it by hand or generate it. Cat pushes back gently on offloading everything to AI: she still sketches by hand and wireframes, comparing the tactile practice to reading a physical book versus a digital one, though she notes this depends on the scale and context you work in.",
-        "Rasmus raises a 'spicy take' distinguishing ideation from production: figuring out that you need a sign-in form is ideation, but building the sign-in form, error states, and design system plumbing is production — and production, in his view, can and should be automated. Cat counters that error states can hide 'a hidden gem, a thread to pull' worth stopping for. The discussion closes on conviction: Rasmus notes most people use new capability to ship faster rather than to do the same work better, and argues designers should lean into play and iteration to build conviction, recalling his own return to mood boarding (borrowed from film production) as a way to pathfind ideas. Matt says teaching conviction starts with simply having one, while Cat ties conviction to psychological safety — giving teams time and space to try multiple AI-generated interaction variants side-by-side builds the confidence to converge. Cat also asserts that 'the double diamond is not dead,' just flattened, since diverge/converge/define/ship still describes the work. Tammy closes by encouraging attendees to 'go out there and build something that you're convinced needs to exist.'"
-      ],
-      "keyTakeaways": [
-        "Figma's own research shows the room split roughly into thirds on AI adoption: a third haven't touched generative AI, a third have dabbled, and a third are fundamentally changing how they work.",
-        "Cat Small (Dropbox) finds AI most valuable for synthesis of large data sets and mining 20 years of historical research context, and for work closer to production — but wants to stay hands-on during early 'visioning.'",
-        "Matt D. Smith (Nudge) argues AI amplifies and multiplies both good and bad decisions, so design fundamentals matter more, not less, as a foundation for that multiplication.",
-        "Rasmus Andersson (Playbit) draws a line between ideation (deciding a sign-in form is needed) and production (building the sign-in form, error states, design systems) — arguing production should be automated while ideation retains craft and emotion.",
-        "Cat Small still sketches and wireframes by hand, comparing it to reading a physical book versus digital — she believes tactile practice integrates into the brain differently, though this may be scale/context-dependent.",
-        "Cat Small uses AI to generate multiple interaction design variants and play them side-by-side with teammates to build shared conviction and psychological safety before converging.",
-        "Cat Small argues the double diamond framework 'is not dead,' just flattening — diverge/converge/define/ship still structures the work even as tools change."
-      ],
-      "quotes": [
-        {
-          "text": "I think everything matters more from the fundamental level because I feel like all of the new tools that we're using, it's just amplifying everything and it's multiplying everything.",
-          "time": "05:34"
-        },
-        {
-          "text": "Whether you did it manually or you generated it, that's still a skill you're going to have to have in your brain, not in a march on file.",
-          "time": "13:38"
-        },
-        {
-          "text": "Most people will say, 'Ooh, I'm going to make more, right? I'm going to ship faster.' And very few people are like say, 'Ooh, I'm going to do what I'm doing much better.'",
-          "time": "24:06"
-        }
-      ],
-      "applyThis": [
-        "Audit your own workflow for where you're using AI for production (error states, forms, UI plumbing) versus ideation (deciding what needs to exist) — consider automating the former while protecting your hands-on time in the latter.",
-        "When introducing AI-generated variants to a team, play multiple options side-by-side and let the group react together, rather than presenting a single AI output as a finished decision — this builds shared conviction faster.",
-        "Keep a manual practice (sketching, wireframing by hand) even if you use AI heavily elsewhere, to preserve the tactile 'reps' that build design judgment.",
-        "When AI makes shipping fast and cheap, invest more deliberately in storytelling and communicating the 'why' behind a direction so cross-functional teams don't diverge into conflicting directions."
-      ],
-      "tags": [
-        "generative-ai",
-        "design-process",
-        "design-fundamentals",
-        "conviction",
-        "panel-discussion",
-        "alternate-recording"
-      ],
-      "categoryLabel": "Keynote",
-      "transcriptPath": "../transcripts/keynote/023_don-not-use-what-it-feels-like-to-build-in-2026-config-2026_RnxHD6qc9gQ.md",
-      "url": "https://www.youtube.com/watch?v=RnxHD6qc9gQ",
-      "thumbnail": "https://img.youtube.com/vi/RnxHD6qc9gQ/hqdefault.jpg",
-      "segments": 839
-    },
-    {
       "id": "024",
       "category": "design-systems",
       "title": "Designed to be read: making a system AI can actually use ft. Harvey Whiting (Meta)",
@@ -4986,67 +4929,6 @@ window.CONFIG_LEARNING_DATA = {
       "url": "https://www.youtube.com/watch?v=rSbq9DAyEvc",
       "thumbnail": "https://img.youtube.com/vi/rSbq9DAyEvc/hqdefault.jpg",
       "segments": 712
-    },
-    {
-      "id": "073",
-      "category": "keynote",
-      "title": "DO NOT USE - The Learning Curve: Turning Real-World Motion into Design",
-      "speakers": "Patrick Flaherty (Motion designer, Design Systems, Microsoft)",
-      "youtubeId": "oToZVHIV1hI",
-      "durationMin": 21,
-      "tldr": "Alternate recording / duplicate listing. Patrick Flaherty, a motion designer at Microsoft, argues that the cubic Bezier curve editor trips designers up because they skip straight to the abstract graph instead of starting from real-world reference. He demonstrates a tool he built, Motion Tracker, which records real physical movement (via camera or accelerometer), reads its timing, and converts it directly into an easing curve that can be applied in Figma or After Effects.",
-      "summary": [
-        "Patrick Flaherty opens by naming the thing that trips up most designers doing motion work: the cubic Bezier curve, which shows up in Figma, After Effects, Blender, Rive, Cinema 4D, and code, and which turns animation from a design problem into what feels like a math problem. He traces this back to traditional animation history, explaining that long before graph editors existed, animators solved the same problem by watching life closely: filming actors, acting scenes out themselves, studying motion in mirrors, and drawing directly over footage. Their workflow was observe first, interpret second, stylize third. Flaherty's core claim is that as digital tools took over, many designers drifted away from that starting point, now opening a curve panel and picking from ease-in, ease-out, back, bounce, spring, or custom bezier presets without ever having observed real motion first.",
-        "He reframes the goal of the graph editor itself: designers get lost dragging handles back and forth because they're chasing a feeling inside an abstract graph rather than starting from the feeling itself. He breaks down how to read the graph — time on the horizontal axis, value (position, scale, opacity) on the vertical axis, with the line's steepness showing how fast change is happening — and connects this to a simpler visual concept: spacing. Using a ball moving across the screen with an echo trail, he shows that linear motion has even spacing (and reads as mechanical), while eased motion has echoes that stack up at the start and end and spread out in the middle. His formulation: spacing equals velocity, and velocity equals feel. This lens, he argues, turns the curve editor from a random math box into a picture of timing, and leads to his central takeaway phrase: 'You are the analog' — motion doesn't start inside software, it starts with your own body, timing, weight, and rhythm.",
-        "From that insight, Flaherty describes building a tool called Motion Tracker. The first version was scrappy: he waved a piece of paper on his kitchen counter, filmed it, brought the footage into After Effects, animated a square over the top of it, and used expressions to smooth the tracked motion into a usable curve. That proof of concept — capture motion, track it, read the timing, turn it into a curve — became a full tool, first web-based, then a desktop app and various plugins, that can track a physical object via camera or tap into an accelerometer (phone or watch) to capture real movement and output an easing curve for use in After Effects or Figma. He then runs a live demo: pulling two audience members (Miggy and Alexa) on stage as a 'knight' and a 'dragon' with foam swords, he records three physical performances — a sword swing (X-axis), a hit (a second recording), and a drop (Y-axis) — processes each into a curve inside Motion Tracker, names one 'swing,' and pastes the resulting curves directly into Figma's animation/variables panel, applying them to a simple knight-vs-dragon animation that was previously moving with flat, linear, 'mechanical' motion. He adjusts duration on the hit animation to add more weight and energy, and shows that because his layers are wired to variables, a single recorded 'drop' curve can be pasted into a variable and instantly propagate energy across many linked animation layers.",
-        "Flaherty closes by widening the scope beyond a single demo: cubic Beziers show up across the whole design-to-code ecosystem, not just in animation tools, so once you find a curve that captures the right feel, you should name it, store it, and share it with your team rather than letting everyone guess independently at what 'sword swinging' motion should feel like — turning a value into part of a shared motion language. He summarizes the full workflow as capture, read the timing, shape the curve, apply it, name it, and share it — noting that capture and read are the newer pieces he wants to add to designers' existing process, while shaping with taste, applying with intent, naming, and sharing are what motion teams already do. His final call to action is physical: stand up, move your hand, toss something, swing a sword, film a door closing, watch someone hesitate or react — capture something real and bring it back into the work, because design doesn't get less crafted when it starts from real motion, it gets more intentional. He ends on the line 'design the feel, not the graph.'"
-      ],
-      "keyTakeaways": [
-        "The cubic Bezier curve is the same underlying concept across Figma, After Effects, Blender, Rive, Cinema 4D, and code — understanding it once should transfer everywhere, but most people never get past dragging handles by trial and error.",
-        "Traditional animators' workflow was observe first, interpret second, stylize third (filming actors, acting scenes out, studying motion in mirrors, drawing over footage) — Flaherty argues modern tool use skips straight to the abstract translation layer and loses that grounding.",
-        "Reframe the curve editor visually as spacing rather than an abstract graph: even spacing between frames/echoes reads as linear/mechanical motion, while spacing that bunches up at the start and end and spreads in the middle reads as eased, natural motion. Formula stated: spacing equals velocity, velocity equals feel.",
-        "Flaherty built a tool called Motion Tracker that records real physical motion (via a phone/webcam or an accelerometer in a phone or watch), tracks the movement, reads its timing, and outputs a usable easing curve for After Effects or Figma.",
-        "His original proof of concept was low-fidelity: waving a piece of paper on a countertop, filming it, tracking a square over the footage in After Effects, and smoothing it with expressions — proving the point without needing polished tooling.",
-        "In the live demo, three separate physical performances (a sword swing on the X-axis, a hit, and a drop on the Y-axis) were each recorded, processed into named curves (e.g., 'swing'), and pasted directly into Figma's variables panel — and because animation layers were bound to those variables, one recorded curve instantly propagated new energy across multiple linked layers.",
-        "Once a curve captures the right feel, name it, store it, and share it with your team so people stop independently guessing at motion intent and instead build a shared, reusable motion language."
-      ],
-      "quotes": [
-        {
-          "text": "The goal is not the graph, the goal is the feel. The graph, it matters, of course it does, but it's not what we're actually after. We're after punch, softness, hesitation, follow through, confidence, energy.",
-          "time": "06:05"
-        },
-        {
-          "text": "Spacing equals velocity, and velocity equals feel.",
-          "time": "07:58"
-        },
-        {
-          "text": "You are the analog. The motion that you're chasing, it does not start inside a software. It can start with you. With your body, with timing, with weight, with rhythm.",
-          "time": "08:30"
-        },
-        {
-          "text": "Design the feel, not the graph. The graph, it matters, of course it does, but the graph is not the goal. It's just one way of getting to the thing that you actually care about.",
-          "time": "20:52"
-        }
-      ],
-      "applyThis": [
-        "Before touching a curve editor, physically act out the motion you're trying to create (swing your hand, toss an object, act out a hesitation or reaction) so you feel the timing before translating it into software.",
-        "Read curve editors through the lens of spacing rather than abstract math: picture an echo trail of the object and check whether spacing bunches at the start/end (eased) or stays even throughout (linear/mechanical).",
-        "Try capturing real motion with a phone camera or accelerometer and feeding the tracked timing into an animation tool as a starting curve, rather than beginning from a default preset or blank graph.",
-        "When you land on a curve or easing value that nails the intended feel, name it, store it (e.g., as a Figma variable), and share it with your team so the whole team can reuse the same motion language instead of re-guessing it each time."
-      ],
-      "tags": [
-        "motion-design",
-        "easing-curves",
-        "figma-variables",
-        "animation-workflow",
-        "design-systems",
-        "alternate-recording"
-      ],
-      "categoryLabel": "Keynote",
-      "transcriptPath": "../transcripts/keynote/073_do-not-use-the-learning-curve-turning-real-world-motion-into-design_oToZVHIV1hI.md",
-      "url": "https://www.youtube.com/watch?v=oToZVHIV1hI",
-      "thumbnail": "https://img.youtube.com/vi/oToZVHIV1hI/hqdefault.jpg",
-      "segments": 610
     },
     {
       "id": "074",

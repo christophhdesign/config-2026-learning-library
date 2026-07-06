@@ -414,6 +414,8 @@ a.primary-action {
 }
 
 .reader-media {
+  position: relative;
+  overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: #ededed;
 }
@@ -424,6 +426,77 @@ a.primary-action {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
+  /* Heavy blur dissolves the upscaled source into pure color fields;
+     the large base scale hides the soft edges that blur(84px) would
+     otherwise leak past the container. saturate/contrast push it from
+     "blurry photo" into "abstract color wash". hue-rotate starts at 0
+     so the source's natural palette is the first frame, then drifts. */
+  filter: blur(84px) saturate(1.38) contrast(1.62) hue-rotate(0deg);
+  transform: scale(1.25);
+  transform-origin: center;
+  will-change: filter, transform;
+}
+
+/* Soft gradient wash over the blurred hero so text/branding on the
+   source image dissolves into pure color, while keeping the palette. */
+.reader-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+/* Slow, continuous hue drift — start at the source's natural hue (0deg)
+   and rotate a full 360° over ~80s, linear so it feels like a living
+   color field rather than a pulsing effect. */
+@keyframes hero-hue-drift {
+  from { filter: blur(84px) saturate(1.28) contrast(1.12) hue-rotate(0deg); }
+  to   { filter: blur(84px) saturate(1.38) contrast(1.12) hue-rotate(360deg); }
+}
+
+/* Gentle breathing on top of the hue drift — scale eases up to 1.32
+   and back to 1.25 over 14s. Slightly out of sync with the hue loop
+   so the motion never reads as mechanical. */
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1.0) translateX(50%); }
+  50%      { transform: scale(2.0) translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail-hero {
+    animation:
+     /* hero-hue-drift 80s linear infinite, */
+      hero-breathe 30s linear infinite;
+  }
+}
+
+/* On very small screens the heavy blur reads as noise — pull it back. */
+@media (max-width: 640px) {
+  .detail-hero {
+    filter: blur(40px) saturate(1.38) contrast(1.62) hue-rotate(0deg);
+    transform: scale(1.18);
+  }
+  @keyframes hero-hue-drift-sm {
+    from { filter: blur(40px) saturate(1.38) contrast(1.62) hue-rotate(0deg); }
+    to   { filter: blur(40px) saturate(1.38) contrast(1.62) hue-rotate(360deg); }
+  }
+  @keyframes hero-breathe-sm {
+    0%, 100% { transform: scale(1.18); }
+    50%      { transform: scale(1.24); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .detail-hero {
+      animation:
+        /* hero-hue-drift-sm 80s linear infinite, */
+        hero-breathe-sm 30s linear infinite;
+    }
+  }
 }
 
 .reader-shell {
