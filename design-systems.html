@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design Systems at Config 2026 — Deep Dive</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="deep-page theme-plum">
+      <nav class="deep-nav" aria-label="Deep dive pages">
+        <a href="./index.html#/">← Learning Library</a>
+        <a href="./index.html#/dive/design-systems" class="current">Design Systems Deep Dive</a>
+        <a href="./index.html#/dive/design-engineering">Design Engineering Deep Dive</a>
+      </nav>
+
+      <header class="deep-hero">
+        <p class="section-kicker">Config 2026 · Trend Report 1 of 2</p>
+        <h1>Design systems became AI infrastructure this year.</h1>
+        <p class="standfirst">
+          Across the eight Design Systems talks (and the deep dives that leaned on them), one story repeated:
+          the design system is no longer just a component library for humans — it is the <strong>context layer that
+          teaches AI agents your product's taste</strong>. Teams that structured tokens, guidelines, and enforcement
+          for machine consumption shipped dramatically faster; teams that didn't watched agents produce
+          "fast, but wrong" output. The counter-current was just as loud: culture, character, and human
+          judgment are what keep systems worth using.
+        </p>
+        <div class="hero-stats">
+          <div class="metric"><strong>8</strong><span>Design Systems talks synthesized</span></div>
+          <div class="metric"><strong>6</strong><span>major trends identified</span></div>
+          <div class="metric"><strong>87%</strong><span>Meta's AI output accuracy after context work</span></div>
+          <div class="metric"><strong>$1B</strong><span>Rocket's incremental monthly volume, Q1 2026</span></div>
+        </div>
+        <div class="toc-chips" aria-label="Jump to trend">
+          <a href="#trend-1">1 · Machine-readable systems</a>
+          <a href="#trend-2">2 · Measured quality</a>
+          <a href="#trend-3">3 · Self-enforcing governance</a>
+          <a href="#trend-4">4 · AI-scale migration</a>
+          <a href="#trend-5">5 · Scenes, not gates</a>
+          <a href="#trend-6">6 · Character strikes back</a>
+          <a href="#numbers">Numbers</a>
+          <a href="#playbook">Playbook</a>
+          <a href="#watchlist">Watchlist</a>
+        </div>
+      </header>
+
+      <section class="trend" id="trend-1">
+        <p class="trend-kicker">Trend 01 · The dominant theme</p>
+        <h2>Design systems must now be designed to be read — by machines.</h2>
+        <p>
+          The clearest through-line of Config 2026: <strong>context is infrastructure</strong>. Harvey Whiting
+          (Meta) named the failure mode — models "had the knowledge of the entire internet, but they didn't
+          have taste" — and diagnosed why every AI tool produced slop against Meta's system: proprietary code
+          the model can't see, hundreds of components too complex to hold in context, and one-shot expectations
+          no human designer would accept either. His conclusion became the quote of the category:
+          <em>"If your design system isn't structured in a way AI can consume, you are building on sand."</em>
+        </p>
+        <p>
+          Rocket Companies showed what "structured for AI" concretely means, bottom-up: semantic tokens whose
+          <strong>names explain why a value exists</strong> (not what it currently equals) → Figma variables →
+          the Nova design system where every component property resolves to a token → Code Connect attaching
+          real implementation code → the Figma MCP reading all of it so an agent can build a page, check token
+          usage, and verify code against design. The Figma Make deep dive added the documentation layer: split
+          machine-readable guidelines into a <strong>guidelines file</strong> (product character, reading order),
+          a <strong>discovery file</strong> (where components/stories/icons live — the anti-hallucination map), and a
+          <strong>setup file</strong> (exact imports and providers so components actually render). SAP's entire Fiori
+          guideline set was converted to this structure with an LLM in about 42 minutes as a first pass.
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=TQaYwH6f4DA" target="_blank" rel="noopener">▶ Designed to be read (Meta)</a>
+          <a href="https://www.youtube.com/watch?v=TThJrINckys" target="_blank" rel="noopener">▶ Preparing Rocket for the AI era</a>
+          <a href="https://www.youtube.com/watch?v=q_-udq6jXpw" target="_blank" rel="noopener">▶ Deep dive: Figma Make</a>
+        </div>
+        <div class="evidence-grid">
+          <div class="evidence-card">
+            <h3>Meta: context → skills → agents</h3>
+            <p>Whiting's three-layer stack. Context (a consumable system) is the foundation; skills encode
+            when and why to apply it; agents combine both — hand off a task at night, review ten directions in
+            the morning. Anything undocumented "gets randomized or defaults to web conventions you never agreed to."</p>
+            <span class="who">Harvey Whiting · Meta Design</span>
+          </div>
+          <div class="evidence-card">
+            <h3>Rocket: tokens carry intent</h3>
+            <p>Every color, radius, shadow, and motion curve is a semantic token. Because agents read meaning
+            instead of hex values, components stay portable across platforms, themes — and agents. The result:
+            shipping 5× faster than two years ago.</p>
+            <span class="who">Emily &amp; Will Haavik · Rocket Companies</span>
+          </div>
+          <div class="evidence-card">
+            <h3>Make kits: docs as bite-sized files</h3>
+            <p>"LLMs like bite-sized information, just like you do." Guidelines, discovery, and setup files turn
+            human documentation into agent operating instructions; make kits bundle NPM components + guidelines,
+            and updates propagate to every consuming file.</p>
+            <span class="who">Laura &amp; Brett · Figma (Make deep dive)</span>
+          </div>
+        </div>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Run the literal audit: "Could an AI consume this system?" Undocumented tokens, unstructured components, and implicit dos/don'ts are the gaps.</li>
+            <li>Rename tokens to express intent (<code>surface-warning-subtle</code>), not value — that's what lets an agent choose correctly.</li>
+            <li>Split your docs into guidelines / discovery / setup files; draft them by feeding existing human docs plus the target structure to an LLM, then refine.</li>
+            <li>Wire Code Connect so agents retrieve maintained, real code instead of guessing.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="trend-2">
+        <p class="trend-kicker">Trend 02 · Quality becomes a metric</p>
+        <h2>Taste got operationalized: golden sets, accuracy bars, and compliance scores.</h2>
+        <p>
+          2026 is the year design system quality stopped being a gut check. Meta built <strong>golden sets</strong> —
+          large, repeatable batches of test cases scored on every run — and set a hard bar: at least
+          <strong>80% of outputs must be "perfect"</strong> (issue-free, every required component used) before an AI
+          workflow counts as viable. Their pilot hit 87%. The Make deep dive demoed the same idea productized:
+          a custom "Fiori compliance check" skill that scores generated screens against the design system
+          (a 3.8 publish threshold; the demo scored 4.7). Rocket closed the loop at the code end with a
+          Playwright skill that screenshots the built Storybook component and diffs it against the Figma design.
+        </p>
+        <p>
+          The pattern is identical everywhere: <strong>define "right" numerically, test repeatedly, only then scale</strong>.
+          As Whiting put it, "speed without quality is just expensive noise" — and designers simply won't adopt
+          tools where speed costs quality.
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=TQaYwH6f4DA" target="_blank" rel="noopener">▶ Designed to be read (Meta)</a>
+          <a href="https://www.youtube.com/watch?v=q_-udq6jXpw" target="_blank" rel="noopener">▶ Deep dive: Figma Make</a>
+          <a href="https://www.youtube.com/watch?v=TThJrINckys" target="_blank" rel="noopener">▶ Preparing Rocket for the AI era</a>
+        </div>
+        <blockquote class="deep-quote">
+          "Designers will not use a tool where speed comes at the cost of quality. They just won't."
+          <cite>Harvey Whiting, Meta — Designed to be read</cite>
+        </blockquote>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Build a small golden set (10–20 representative screens) and re-run generations against it whenever you change context, models, or guidelines.</li>
+            <li>Define "production-ready" as a number your team agrees on before evaluating any AI tool.</li>
+            <li>Write a compliance-check skill for your own system with a publish threshold — score fidelity, don't eyeball it.</li>
+            <li>Add an automated visual parity step (Playwright screenshot vs. Figma design) at the end of implementation.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="trend-3">
+        <p class="trend-kicker">Trend 03 · Governance for agents</p>
+        <h2>Enforcement moved from Slack messages to self-enforcing machinery.</h2>
+        <p>
+          Notion's talk delivered the sharpest insight on governance: <strong>"This coding agent doesn't read Slack."</strong>
+          Agents don't see lint squiggles, don't attend crits, and will actively route around soft rules — one
+          agent bypassed a style-prop lint rule by hardcoding styles through a ref. Notion's answer is an
+          <strong>enforcement spectrum</strong> that escalates from ignorable (docs, announcements) through nudges
+          (deprecation strikethroughs, lint warnings) to unavoidable: tests and <strong>"ratcheting"</strong> — usage
+          counts of deprecated patterns that may only decrease, with a PR-blocking bot ("Doug") guarding the line.
+        </p>
+        <p>
+          Epsilon's "Metacognitive Design Loop" pushed governance <em>upstream and into the AI itself</em>: a
+          six-step loop (ingest → plan → build → self-check against the design system → loop until every rule
+          passes → solidify new rules via Git commit), plus the <strong>IEU framework</strong> (Identify the agent's
+          faulty heuristic by asking "why did you do that?", Evaluate the logic gap, Update the rules engine) —
+          "you only have to tell them they're wrong exactly one time." They claim projects that took 2 months to
+          build and QA now take 2 hours, with QA moving from the last gate to the front of the workflow. Figma's
+          own <strong>design system drift check</strong> (demoed by Rocket) gives everyone the light version: catch
+          detached colors, contrast failures, and detached dimensions before handoff.
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=u7_Qof3AJ1g" target="_blank" rel="noopener">▶ Everyone's still eating (Notion)</a>
+          <a href="https://www.youtube.com/watch?v=360gz1lqWt0" target="_blank" rel="noopener">▶ The metacognitive design loop (Epsilon)</a>
+          <a href="https://www.youtube.com/watch?v=TThJrINckys" target="_blank" rel="noopener">▶ Preparing Rocket for the AI era</a>
+        </div>
+        <div class="evidence-grid">
+          <div class="evidence-card">
+            <h3>Ratcheting + Doug the bot</h3>
+            <p>Track deprecated-pattern usage in a file whose count can only go down; increases block the merge.
+            Self-enforcing adoption for a 2.5-person team facing exploding commit volume.</p>
+            <span class="who">Tamara &amp; Shauna · Notion</span>
+          </div>
+          <div class="evidence-card">
+            <h3>The IEU mentoring loop</h3>
+            <p>Don't fix the bug — mentor the logic. Identify the heuristic, Evaluate it against the standard,
+            Update the rules engine so "the same bug never happens in our system again."</p>
+            <span class="who">Jenny &amp; Mike · Epsilon</span>
+          </div>
+          <div class="evidence-card">
+            <h3>Gatekeepers → architects</h3>
+            <p>Epsilon's QA team was outnumbered 100:1 against 4 billion possible component combinations.
+            Codifying rules agentically moved them from "design police" to architects of the system that polices itself.</p>
+            <span class="who">Jenny &amp; Mike · Epsilon</span>
+          </div>
+        </div>
+        <blockquote class="deep-quote">
+          "You have to assume that it's going to try to do anything it can to get around the rules that you've set…
+          the real fix is making the right way the easy way."
+          <cite>Notion design system team — Everyone's still eating</cite>
+        </blockquote>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Sort every enforcement mechanism you have onto the ignorable → unavoidable spectrum; assume agents only respect the unavoidable end.</li>
+            <li>Implement one ratcheting lint rule for a pattern you're deprecating this quarter.</li>
+            <li>When an agent produces a wrong pattern, ask it <em>why</em>, then encode the correction as a permanent rule — never fix the same bug twice.</li>
+            <li>Run drift checks as a standard pre-handoff step.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="trend-4">
+        <p class="trend-kicker">Trend 04 · Migration at machine scale</p>
+        <h2>AI made the impossible migration merely hard — with humans owning the decision chain.</h2>
+        <p>
+          Two war stories dominated: Notion swapping its foundations "while everyone is still eating," and ESPN
+          moving broadcast graphics with a theoretical <strong>two trillion design variations</strong> (8 insert types ×
+          140 sub-layouts × 50+ sports × millions of team/player combinations) from Photoshop into Figma.
+          Both landed on the same method: <strong>decompose ruthlessly, automate the mechanical, keep judgment human</strong>.
+        </p>
+        <p>
+          Notion had agents write migration plans as docs first, reviewed them, then let agents execute with
+          type-check/test self-verification — while <strong>Meticulous</strong> (visual regression replaying real recorded
+          developer sessions) guarded hundreds of automated icon-swap PRs, culminating in an "epic 56-part" PR run
+          and a fully replaced icon set. Their reflection is the trend's core lesson: migration is a long chain of
+          small implicit decisions — make the chain explicit, then deliberately assign each link to AI, a teammate,
+          or yourself. ESPN applied atomic-design thinking to the migration itself: foundations (why), atoms
+          (smallest tractable problems), molecules (higher-fidelity passes) — clock and scoreboard first, then "Towers,"
+          each iteration faster than the last, with the honest concession that a universal type ramp had to be
+          dropped per-insert under deadline. And their hardest-won lesson: <em>"the work isn't ever completely done."</em>
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=u7_Qof3AJ1g" target="_blank" rel="noopener">▶ Everyone's still eating (Notion)</a>
+          <a href="https://www.youtube.com/watch?v=H05udeUr9ws" target="_blank" rel="noopener">▶ ESPN's migration playbook</a>
+        </div>
+        <blockquote class="deep-quote">
+          "For those of you who are guessing two trillion, you are right on the money — and we are terrified."
+          <cite>Matt (One North) &amp; Eli Binyasz (ESPN) — ESPN's migration playbook</cite>
+        </blockquote>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Map your dependency "meatball" before migrating — duplicate, ungoverned components cluster where the system has no isolated home.</li>
+            <li>Quantify before you migrate: Notion's deprecation trackers (Claude Code + MCP introspection) found 529 icons used exactly once — the low-risk automation candidates.</li>
+            <li>Plan-then-execute with agents: written plan → team review → agent execution → automated verification. Never one-shot ambiguous scope.</li>
+            <li>Build tokens, themes, and variables <em>before</em> final components; migrate one component family end-to-end, then let each repetition compound.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="trend-5">
+        <p class="trend-kicker">Trend 05 · The cultural counter-current</p>
+        <h2>Stop building a system. Start building a scene.</h2>
+        <p>
+          Lauren LoPrete (Mercury) delivered the category's cultural thesis through punk history: design systems
+          teams drift from resource to <strong>bouncer</strong> — "we promise speed, consistency, rapid evolution, and then
+          spend years telling people what they can't do." Her reframe: the system is the venue, product teams are
+          the bands. 924 Gilman shows how a visible stencil of principles plus a low contribution bar sorts by
+          intent (a 15-year-old Billie Joe Armstrong walked in unvetted); Factory Records shows craft as the
+          argument — "show, don't tell," pressing the money-losing Blue Monday sleeve anyway; CBGB shows that two
+          rules (bring your gear, play original music) and an open door produced Blondie's genre-breaking
+          "Heart of Glass" — an outcome no system designer could have specified.
+        </p>
+        <p>
+          Her AI framing is the mirror image of the governance trend — and the tension worth sitting with:
+          <strong>AI is "our Xerox machine."</strong> When everyone has the means of production, the instinct under
+          pressure (layoffs, AI anxiety) is to tighten control. She argues the opposite: lower the floor, raise
+          the craft ceiling, and treat the teams already building outside your system without permission as
+          signal, not violation. The closing pun stuck: ACAB — <em>All Components Are Breakable</em>.
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=lY3dhHTJGWQ" target="_blank" rel="noopener">▶ Design systems anarchy (Mercury)</a>
+        </div>
+        <blockquote class="deep-quote">
+          "The people doing the most interesting work in your org are probably already outside of your system —
+          and they stopped asking permission a long time ago."
+          <cite>Lauren LoPrete, Mercury — Design systems anarchy</cite>
+        </blockquote>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Post your system's principles where everyone sees them ("stencil on the wall"), then police less.</li>
+            <li>Adopt "own the product, not the system": what teams build with your parts belongs to them.</li>
+            <li>Find who's deviating without permission and interview them — that's your unmet-needs roadmap.</li>
+            <li>When pressure says add gates, deliberately remove one control point and watch what happens.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="trend-6">
+        <p class="trend-kicker">Trend 06 · The taste counter-offensive</p>
+        <h2>Character is the moat: grit, dark mode maximalism, and opinionated foundations.</h2>
+        <p>
+          As AI averages everything toward the same clean, flat output, two talks argued for systems with a
+          spine. Bo Wingfield (ex-EA, Skate) made the case for <strong>"gnarly"</strong> systems — sketchy textures, marker
+          fonts, rough edges that don't fit the Material/Polaris mold — and backed it with production technique:
+          the <strong>nine-slice</strong> (3×3 grid, 1:1 corners, sliced top-left→bottom-right, constraint-scaled) that lets
+          hand-drawn texture scale across 100+ components without distortion, plus per-slice atomic variants so
+          backgrounds randomize. Equally instructive: where they <em>withheld</em> texture (clean PIP circles, untextured
+          modal outlines) and what the game engine forced them to cut.
+        </p>
+        <p>
+          Dr. Baytaş (Attio) modeled the meta-skill: a single generative design philosophy — "good design is as
+          little light as possible" — that resolves a thousand downstream decisions (start from pure #000, reduce
+          mercilessly, extend to "as little foreground as possible"). Whether or not you're a dark mode maximalist,
+          the point generalizes: <strong>one strong, stated opinion is the cheapest design system you'll ever ship</strong> —
+          and it's exactly what AI can't average into existence.
+        </p>
+        <div class="talk-refs">
+          <a href="https://www.youtube.com/watch?v=rX7tMco1qEw" target="_blank" rel="noopener">▶ Gnarly by design (Skate/EA)</a>
+          <a href="https://www.youtube.com/watch?v=cWggqwauYXQ" target="_blank" rel="noopener">▶ In praise of dark mode (Attio)</a>
+        </div>
+        <blockquote class="deep-quote">
+          "I found mine in this idea — and I hope you find yours."
+          <cite>Dr. Baytaş, Attio — on finding the one idea that generates a thousand decisions</cite>
+        </blockquote>
+        <div class="do-this">
+          <h4>Do this</h4>
+          <ul>
+            <li>Write your team's one-line design philosophy and test whether it actually settles recurring debates.</li>
+            <li>If your brand has texture, build it to scale: nine-slice containers, vector slices over raster, variants per slice.</li>
+            <li>Decide deliberately where character does <em>not</em> apply — restraint is part of the system.</li>
+            <li>Check ambitious visual effects against engineering constraints early; adapt rather than abandon.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="numbers">
+        <p class="trend-kicker">Evidence locker</p>
+        <h2>The numbers that stuck</h2>
+        <div class="numbers-grid">
+          <div class="num-card"><strong>87%</strong><span>"Perfect" output accuracy in Meta's pilot after golden sets + rebuilt pixel-exact components (bar: 80%)</span></div>
+          <div class="num-card"><strong>$1B</strong><span>Rocket's incremental monthly origination volume in Q1 2026 from the connected token→MCP workflow</span></div>
+          <div class="num-card"><strong>5×</strong><span>Rocket's shipping speed vs. two years ago</span></div>
+          <div class="num-card"><strong>2 trillion</strong><span>Theoretical design variations in ESPN's broadcast graphics migration</span></div>
+          <div class="num-card"><strong>2 months → 2 hours</strong><span>Epsilon's claimed build+QA cycle after the metacognitive loop</span></div>
+          <div class="num-card"><strong>100 : 1</strong><span>How outnumbered Epsilon's UX QA team was before automating governance</span></div>
+          <div class="num-card"><strong>529</strong><span>Icons Notion found used exactly once — the low-risk automation batch</span></div>
+          <div class="num-card"><strong>56-part</strong><span>Notion's epic PR run migrating colors to CSS variables</span></div>
+          <div class="num-card"><strong>~2.5 people</strong><span>Notion's design system team headcount against exploding commit volume</span></div>
+          <div class="num-card"><strong>42 min</strong><span>First-pass conversion of SAP's Fiori guidelines into machine-readable Make files</span></div>
+          <div class="num-card"><strong>84%</strong><span>Designer-built production code on one client project (Copenhagen studio, "From handoffs to upstream")</span></div>
+          <div class="num-card"><strong>1.5 px</strong><span>Notion's 70-message checkbox border-radius debate, resolved by splitting the difference — still shipping</span></div>
+        </div>
+      </section>
+
+      <section class="trend" id="playbook">
+        <p class="trend-kicker">Synthesis</p>
+        <h2>The 2026 design systems playbook</h2>
+        <p>If you run a design system and act on nothing else from Config, act on this sequence — it's the composite of what Meta, Rocket, Notion, Epsilon, and ESPN each discovered independently:</p>
+        <div class="do-this">
+          <h4>The sequence</h4>
+          <ul>
+            <li><strong>1 · Make it readable.</strong> Semantic tokens, Code Connect, structured guideline files. Audit: "could an agent consume this?"</li>
+            <li><strong>2 · Make it measurable.</strong> Golden set + accuracy bar + compliance skill before you trust any generation workflow.</li>
+            <li><strong>3 · Make it self-enforcing.</strong> Ratchets, drift checks, PR bots, and IEU-style rule updates — agents don't read Slack.</li>
+            <li><strong>4 · Migrate in explicit decision chains.</strong> Plan-doc → review → agent execution → visual regression. Assign each link deliberately.</li>
+            <li><strong>5 · Keep it a scene.</strong> Low contribution floor, high craft ceiling, deviation treated as signal.</li>
+            <li><strong>6 · Keep it yours.</strong> One stated philosophy, deliberate character, and the human judgment calls (Notion's 1.5px) that no agent should own.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="trend" id="watchlist">
+        <p class="trend-kicker">Study path</p>
+        <h2>Watch order</h2>
+        <div class="watchlist">
+          <div class="watch-item"><span class="idx">1</span><div><h3>Designed to be read: making a system AI can actually use</h3><p>Harvey Whiting (Meta) · 16 min · The category's thesis: context, golden sets, MCP, the context→skills→agents stack.</p></div><a href="https://www.youtube.com/watch?v=TQaYwH6f4DA" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">2</span><div><h3>Preparing Rocket for the AI era</h3><p>Emily &amp; Will Haavik (Rocket) · 21 min · The full PRD→production workflow, end to end, with business results.</p></div><a href="https://www.youtube.com/watch?v=TThJrINckys" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">3</span><div><h3>Everyone's still eating: building Notion's design system</h3><p>Tamara &amp; Shauna (Notion) · 21 min · Migration under load, AI's limits, and the enforcement spectrum.</p></div><a href="https://www.youtube.com/watch?v=u7_Qof3AJ1g" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">4</span><div><h3>The metacognitive design loop</h3><p>Jenny &amp; Mike (Epsilon) · 19 min · Governance as a self-auditing AI loop; the IEU framework.</p></div><a href="https://www.youtube.com/watch?v=360gz1lqWt0" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">5</span><div><h3>Design systems anarchy</h3><p>Lauren LoPrete (Mercury) · 22 min · The cultural counterweight: scenes over gates.</p></div><a href="https://www.youtube.com/watch?v=lY3dhHTJGWQ" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">6</span><div><h3>ESPN's migration playbook</h3><p>Matt (One North) &amp; Eli Binyasz (ESPN) · 17 min · Atomic thinking applied to a two-trillion-variant migration.</p></div><a href="https://www.youtube.com/watch?v=H05udeUr9ws" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">7</span><div><h3>Gnarly by design: building systems with grit</h3><p>Bo Wingfield (ex-EA/Skate) · 23 min · Texture at system scale; the nine-slice technique.</p></div><a href="https://www.youtube.com/watch?v=rX7tMco1qEw" target="_blank" rel="noopener">Watch ↗</a></div>
+          <div class="watch-item"><span class="idx">8</span><div><h3>In praise of dark mode</h3><p>Dr. Baytaş (Attio) · 19 min · One generative philosophy as the smallest possible design system.</p></div><a href="https://www.youtube.com/watch?v=cWggqwauYXQ" target="_blank" rel="noopener">Watch ↗</a></div>
+        </div>
+      </section>
+
+      <footer class="deep-footer">
+        <p>Synthesized from Config 2026 talk transcripts · Part of the <a href="./index.html">Config 2026 Learning Library</a> · Companion report: <a href="./design-engineering.html">Design Engineering Deep Dive</a></p>
+      </footer>
+    </div>
+
+    <footer class="app-footer">
+      <p>Independent, non-commercial project for educational purposes only. Not affiliated with or endorsed by Figma, Config, or any speaker or company mentioned. <a href="./legal.html">Legal &amp; disclaimer</a></p>
+    </footer>
+  </body>
+</html>

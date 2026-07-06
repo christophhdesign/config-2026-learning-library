@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Config 2026 Learning Library</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body data-view="home">
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Library filters">
+        <a class="brand" href="#/">
+
+          <div>
+            <h1>Config Learning Library</h1>
+            <p>75 talk research notes</p>
+          </div>
+        </a>
+
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Topic, speaker, pattern...">
+        </label>
+
+        <nav id="categoryNav" class="category-nav" aria-label="Categories"></nav>
+
+        <section class="focus-card">
+          <p class="eyebrow">Priority Track</p>
+          <h2>Design Systems Intensive</h2>
+          <p>Deeper synthesis, study modules, and practice prompts for the Design Systems category.</p>
+          <button id="openDesignSystems" class="primary-action" type="button">Open Track</button>
+        </section>
+
+        <section class="focus-card">
+          <p class="eyebrow">Trend Reports</p>
+          <h2>Config 2026 Deep Dives</h2>
+          <p>Synthesized trends and developments across the year's two biggest themes.</p>
+          <p class="focus-links">
+            <a class="secondary-action" href="#/dive/design-systems">Design Systems Report</a>
+            <a class="secondary-action" href="#/dive/design-engineering">Design Engineering Report</a>
+          </p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section id="homeView" class="home-view" hidden aria-labelledby="homeTitle">
+          <header class="home-hero">
+
+            <p class="section-kicker">Config 2026 · Research Notes</p>
+            <h2 id="homeTitle">A study library for everything said at Config 2026.</h2>
+            <p class="standfirst">
+              75 talks, distilled into summaries, key takeaways, quotes, and full transcripts — plus two
+              synthesized trend reports and a Design Systems study track. Start with a search, a category,
+              or a report.
+            </p>
+            <div id="homeStats" class="hero-stats"></div>
+          </header>
+
+          <section class="home-search" role="search" aria-label="Search talks">
+            <label for="homeSearchInput">Find a talk</label>
+            <input id="homeSearchInput" type="search" placeholder="Search by topic, speaker, pattern, or takeaway..." autocomplete="off">
+            <div id="homeSearchResults" class="home-search-results" hidden></div>
+          </section>
+
+          <section class="home-section" aria-labelledby="tracksTitle">
+            <div class="home-section-head">
+              <h3 id="tracksTitle">Reports &amp; study tracks</h3>
+              <p>The synthesized reading — trends across the whole conference.</p>
+            </div>
+            <div class="track-layout">
+              <div class="report-stack">
+                <a class="report-row" href="#/dive/design-systems">
+                  <span class="report-copy">
+                    <span class="report-kicker">Trend report · 1 of 2</span>
+                    <span class="report-title">Design Systems at Config 2026</span>
+                    <span class="report-desc">Machine-readable systems, measured quality, self-enforcing governance, AI-scale migration, scenes over gates, and character as the moat.</span>
+                    <span class="report-meta">6 trends · 8 talks synthesized · playbook &amp; watch order</span>
+                  </span>
+                  <svg class="report-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="report-row" href="#/dive/design-engineering">
+                  <span class="report-copy">
+                    <span class="report-kicker">Trend report · 2 of 2</span>
+                    <span class="report-title">Design Engineering at Config 2026</span>
+                    <span class="report-desc">Code layers on the canvas, Make shipping to production, context engineering, skills as deliverables, and the converged designer-engineer role.</span>
+                    <span class="report-meta">6 trends · 10 talks synthesized · playbook &amp; watch order</span>
+                  </span>
+                  <svg class="report-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+              <a class="intensive-cta" href="#/library/design-systems" id="homeOpenIntensive">
+                <span class="report-kicker">Priority track</span>
+                <span class="report-title">Design Systems Intensive</span>
+                <span class="report-desc">Guided study across the nine Design Systems talks — read, compare, and put the patterns to work.</span>
+                <span class="report-meta">3 modules · practice prompts · 5-step plan</span>
+                <span class="intensive-action">Open the track
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <section class="home-section" aria-labelledby="categoriesTitle">
+            <div class="home-section-head">
+              <h3 id="categoriesTitle">Browse by category</h3>
+              <p>Every talk, grouped by what it teaches.</p>
+              <a class="all-link" href="#/library">All 75 talks →</a>
+            </div>
+            <div id="homeCategoryGrid" class="home-category-grid"></div>
+          </section>
+
+          <section class="home-section" aria-labelledby="startTitle">
+            <div class="home-section-head">
+              <h3 id="startTitle">Start here</h3>
+              <p>Four talks that frame everything else.</p>
+            </div>
+            <div id="homeStartHere" class="start-grid"></div>
+          </section>
+        </section>
+
+        <div id="libraryView" hidden>
+          <section class="overview-band" aria-labelledby="pageTitle">
+            <div>
+              <p class="section-kicker">Research Workspace</p>
+              <h2 id="pageTitle">Learn Config 2026 by theme, practice, and reusable patterns.</h2>
+            </div>
+            <div id="metrics" class="metrics"></div>
+          </section>
+
+          <section id="designSystemsPanel" class="intensive-panel" hidden></section>
+
+          <section class="library-layout">
+            <div class="browser-panel">
+              <div class="section-heading">
+                <div>
+                  <p class="section-kicker">Talk Library</p>
+                  <h2 id="currentCategory">All Talks</h2>
+                </div>
+                <select id="sortSelect" aria-label="Sort talks">
+                  <option value="id">Agenda order</option>
+                  <option value="title">Title</option>
+                  <option value="duration">Duration</option>
+                </select>
+              </div>
+              <div id="talkGrid" class="talk-grid"></div>
+            </div>
+
+            <article id="detailPanel" class="detail-panel" aria-live="polite"></article>
+          </section>
+        </div>
+
+        <section id="diveView" class="dive-view" hidden></section>
+      </main>
+    </div>
+
+    <footer class="app-footer">
+      <p>Independent, non-commercial project for educational purposes only. Not affiliated with or endorsed by Figma, Config, or any speaker or company mentioned. <a href="./legal.html">Legal &amp; disclaimer</a></p>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./visuals.js"></script>
+    <script src="./deepdives.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
